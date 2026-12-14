@@ -481,6 +481,53 @@ def seed_approved_additions():
                         changed = True
     return changed
 
+
+def seed_wine_hunter_links():
+    """Aggiunge in modo idempotente negozi e collegamenti approvati da Marco
+    il 14 dicembre 2026 (proposta Wine Hunter collegamenti+negozi).
+
+    Non cancella e non modifica dati esistenti: inserisce i nuovi negozi
+    mancanti e i collegamenti produttore-negozio mancanti.
+    """
+    new_shops = [('Superiore.de', 'Germania', 'https://www.superiore.de/it/'), ('Les Passionnés du Vin', 'Francia', 'https://www.lespassionnesduvin.com'), ('Avintures', 'Francia', 'https://www.avintures.fr'), ('Cave de Chaz', 'Francia', 'https://cavedechaz.com'), ('Maniola Wines', 'Austria', 'https://shop.maniola-wines.com'), ('Peak Wines', 'Belgio', 'https://peak-wines.com'), ('Athenaeum', 'Francia', 'https://athenaeum.com'), ('Vinatis', 'Francia', 'https://www.vinatis.it'), ('La Cave des Papilles', 'Francia', 'https://www.lacavedespapilles.com'), ('Les Grappes', 'Francia', 'https://www.lesgrappes.com')]
+    links = [('Marée Haute', 'Alex Martin'), ('Marée Haute', 'Domaine Des Ardoisieres'), ('Marée Haute', 'Domaine Des Marnes Blanches'), ('Marée Haute', 'Domaine Ganevat'), ('Marée Haute', 'Domaine Nowack'), ('Marée Haute', 'Domaine de Bichery'), ('Marée Haute', 'Domaine de le Renardiere'), ('Marée Haute', 'Imanol Garay'), ('Marée Haute', 'Kenji Hodgson'), ('Marée Haute', 'La Chaume Des Lies'), ('Marée Haute', 'Romain Le Bars'), ('Marée Haute', 'Thomas Perseval'), ('Marée Haute', 'Tony Bornard'), ('Ferdy Wild', 'Vin Noè'), ('STELT', 'Allante M. e Boulanger C.'), ('Vinossimo', 'Zéroine'), ('Vinalia Monaco', 'Domaine Labet'), ('Vinalia Monaco', 'Domaine de l’anglore'), ('Clos de Millesimes', 'Domaine Labet'), ('Clos de Millesimes', 'Etienne Calsac'), ('Clos de Millesimes', 'Etienne Bodet'), ('3K Wine', 'Marc Soyard'), ('3K Wine', 'Domaine Nowack'), ('La Cantina di Ebe', 'Vin Noè'), ('La Cantina di Ebe', 'Thomas Batardiere'), ('Superiore.de', 'Arianna Occhipinti'), ('Superiore.de', 'Foradori'), ('Les Passionnés du Vin', 'Alain Graillot'), ('Les Passionnés du Vin', 'Domaine Alice et Olivier de Moor'), ('Les Passionnés du Vin', 'Domaine Labet'), ('Les Passionnés du Vin', 'Domaine de l’anglore'), ('Les Passionnés du Vin', 'Jerome Prevost'), ('Les Passionnés du Vin', 'Michel Autran'), ('Les Passionnés du Vin', 'Thomas Batardiere'), ('Avintures', 'Cabaret Des Oiseaux'), ('Avintures', 'Clos Larrouyat'), ('Avintures', 'Gilles Guillaume'), ('Avintures', 'Hegaldaka'), ('Avintures', 'La Chaume Des Lies'), ('Cave de Chaz', 'Domaine Des Marnes Blanches'), ('Cave de Chaz', 'Jeremy Carteret'), ('Maniola Wines', 'Andreas Tscheppe'), ('Peak Wines', 'Domaine Legrand Latour'), ('Peak Wines', 'Bimbache'), ('Athenaeum', 'Domaine Des Ardoisieres'), ('Athenaeum', 'JM Seleque'), ('Vinatis', 'Domaine Des Ardoisieres'), ('La Cave des Papilles', 'La Chaume Des Lies'), ('Les Grappes', 'Tony Bornard')]
+    changed = False
+    with db() as c:
+        shop_ids = {}
+        for name, country, url in new_shops:
+            row = c.execute("SELECT id, country, url FROM shops WHERE name=?", (name,)).fetchone()
+            if row is None:
+                shop_ids[name] = c.execute(
+                    "INSERT INTO shops(name, country, url) VALUES(?,?,?)", (name, country, url)
+                ).lastrowid
+                changed = True
+            else:
+                shop_ids[name] = row[0]
+                if not row[1] or not row[2]:
+                    c.execute(
+                        "UPDATE shops SET country=?, url=? WHERE id=?",
+                        (row[1] or country, row[2] or url, row[0]),
+                    )
+                    changed = True
+        for shop_name, producer_name in links:
+            sid = shop_ids.get(shop_name)
+            if sid is None:
+                row = c.execute("SELECT id FROM shops WHERE name=?", (shop_name,)).fetchone()
+                if row is None:
+                    continue
+                sid = row[0]
+                shop_ids[shop_name] = sid
+            row = c.execute("SELECT id FROM producers WHERE name=?", (producer_name,)).fetchone()
+            if row is None:
+                continue
+            cur = c.execute(
+                "INSERT OR IGNORE INTO avail(producer_id, shop_id) VALUES(?,?)",
+                (row[0], sid),
+            )
+            if cur.rowcount:
+                changed = True
+    return changed
+
 # ───────────────────────── Importazione dal vecchio foglio Excel (non più usata nell'interfaccia) ─────────────────────────
 def _cl(x):
     return "" if x is None or (isinstance(x, float) and pd.isna(x)) else " ".join(str(x).split())
@@ -913,6 +960,8 @@ if DB not in booted():  # una volta per utente: se vuoto, ripristina da GitHub
     if q("SELECT 1 FROM producers LIMIT 1").empty:
         pull_backup()
 if EMAIL == str(secret("OWNER_EMAIL", "")).lower() and seed_approved_additions():
+    autosave()
+if EMAIL == str(secret("OWNER_EMAIL", "")).lower() and seed_wine_hunter_links():
     autosave()
 for _k, _v in (("fv", 0), ("tv", 0), ("confirm", None), ("ov", None), ("sug", None), ("ov_owner", None), ("sel", None), ("editing", None),
                ("last_tbl", None), ("last_txt", ""), ("limit", 40), ("confirm_shop", None)):
