@@ -245,8 +245,8 @@
    "name": "Michael Candelario",
    "country": "Spagna",
    "region": "Canarie",
-   "subregion": "Tenerife",
-   "notes": ""
+   "subregion": "La Palma",
+   "notes": "Puntagorda, DO La Palma. Quarta generazione, prima annata imbottigliata 2023; circa 2 ha in biologico, vigne a piede franco anche centenarie fino a circa 1.400 m. Vini senza chiarifica né filtrazione."
   },
   {
    "id": 32,
@@ -375,6 +375,14 @@
    "region": "Borgogna",
    "subregion": "Côte de Nuits",
    "notes": ""
+  },
+  {
+   "id": 48,
+   "name": "Zéroine",
+   "country": "Francia",
+   "region": "Jura",
+   "subregion": "Côtes du Jura",
+   "notes": "Progetto di Maylis Bernard a Rotalier (Revermont), dal 2018; micro-négoce e vigneto proprio dal 2020. Uve biologiche/biodinamiche da Jura, Alsazia, Savoia e Beaujolais; fermentazioni spontanee, senza solforosa aggiunta, chiarifica o filtrazione."
   }
  ],
  "styles": [
@@ -571,15 +579,15 @@
    "id": 140,
    "producer_id": 31,
    "type": "Rosso",
-   "grape": "Blend",
-   "wine": ""
+   "grape": "Negramoll, Listán Negro, Listán Prieto",
+   "wine": "Vino Tinto"
   },
   {
    "id": 141,
    "producer_id": 31,
    "type": "Bianco",
-   "grape": "Blend",
-   "wine": ""
+   "grape": "Listán Blanco, Albillo Criollo, Vijariego Blanco",
+   "wine": "Vino Blanco"
   },
   {
    "id": 146,
@@ -1378,6 +1386,90 @@
    "type": "Rosso",
    "grape": "Blend",
    "wine": ""
+  },
+  {
+   "id": 281,
+   "producer_id": 48,
+   "type": "Bianco",
+   "grape": "Chardonnay",
+   "wine": "JuCha"
+  },
+  {
+   "id": 282,
+   "producer_id": 48,
+   "type": "Bianco",
+   "grape": "Savagnin",
+   "wine": "JuSa"
+  },
+  {
+   "id": 283,
+   "producer_id": 48,
+   "type": "Bianco",
+   "grape": "Savagnin",
+   "wine": "JuSaOx"
+  },
+  {
+   "id": 284,
+   "producer_id": 48,
+   "type": "Bianco",
+   "grape": "Savagnin",
+   "wine": "MaSa"
+  },
+  {
+   "id": 285,
+   "producer_id": 48,
+   "type": "Bianco",
+   "grape": "Gringet",
+   "wine": "GriGri"
+  },
+  {
+   "id": 286,
+   "producer_id": 48,
+   "type": "Bianco",
+   "grape": "Riesling",
+   "wine": "RieRie"
+  },
+  {
+   "id": 287,
+   "producer_id": 48,
+   "type": "Arancione",
+   "grape": "Gewürztraminer, Riesling",
+   "wine": "MaGewRie"
+  },
+  {
+   "id": 288,
+   "producer_id": 48,
+   "type": "Rosso",
+   "grape": "Gamay",
+   "wine": "Gaga"
+  },
+  {
+   "id": 289,
+   "producer_id": 48,
+   "type": "Rosso",
+   "grape": "Pinot Noir",
+   "wine": "JuPi"
+  },
+  {
+   "id": 290,
+   "producer_id": 48,
+   "type": "Rosso",
+   "grape": "Trousseau, Pinot Noir",
+   "wine": "JuTP"
+  },
+  {
+   "id": 291,
+   "producer_id": 48,
+   "type": "Rosso",
+   "grape": "Pinot Noir, Poulsard, Trousseau",
+   "wine": "JuPPT"
+  },
+  {
+   "id": 292,
+   "producer_id": 48,
+   "type": "Rosato",
+   "grape": "Pinot Noir, Aligoté",
+   "wine": "PiAli"
   }
  ],
  "shops": [
@@ -1464,6 +1556,36 @@
    "name": "Produttore",
    "country": "",
    "url": ""
+  },
+  {
+   "id": 16,
+   "name": "Ferdy Wild",
+   "country": "Italia",
+   "url": "https://ferdywild.com/it/shop"
+  },
+  {
+   "id": 17,
+   "name": "STELT",
+   "country": "Italia",
+   "url": "https://steltwines.com/en/collections/michael-candelario"
+  },
+  {
+   "id": 18,
+   "name": "Marée Haute",
+   "country": "Francia",
+   "url": "https://www.mareehaute.vin/en-gb/collections/zeroine"
+  },
+  {
+   "id": 19,
+   "name": "Vinalia Monaco",
+   "country": "Monaco",
+   "url": "https://www.vinalia.mc/it/shop"
+  },
+  {
+   "id": 20,
+   "name": "La Cantina di Ebe",
+   "country": "Italia",
+   "url": "https://lacantinadiebe.it/"
   }
  ],
  "avail": [
@@ -1994,6 +2116,30 @@
   {
    "producer_id": 32,
    "shop_id": 5
+  },
+  {
+   "producer_id": 31,
+   "shop_id": 16
+  },
+  {
+   "producer_id": 31,
+   "shop_id": 17
+  },
+  {
+   "producer_id": 48,
+   "shop_id": 11
+  },
+  {
+   "producer_id": 48,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 48,
+   "shop_id": 19
+  },
+  {
+   "producer_id": 48,
+   "shop_id": 20
   }
  ]
 }
