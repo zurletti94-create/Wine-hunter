@@ -384,6 +384,103 @@ def upsert_shop(name, country="", url=""):
                   (name, country or known[0], url or known[1]))
 
 
+def seed_approved_additions():
+    """Aggiunge in modo idempotente le schede approvate da Marco il 14 dicembre 2026.
+
+    Non cancella dati esistenti: inserisce produttori, siti, righe vino e
+    collegamenti mancanti; completa solo campi vuoti, corregge la
+    sottoregione di Candelario da Tenerife a La Palma e sostituisce le sue
+    righe generiche Blend con uve e nomi vino corretti.
+    """
+    shops = [('Ferdy Wild', 'Italia', 'https://ferdywild.com/it/shop'), ('STELT', 'Italia', 'https://steltwines.com/en/collections/michael-candelario'), ('Marée Haute', 'Francia', 'https://www.mareehaute.vin/en-gb/collections/zeroine'), ('Vinalia Monaco', 'Monaco', 'https://www.vinalia.mc/it/shop'), ('La Cantina di Ebe', 'Italia', 'https://lacantinadiebe.it/')]
+    producers = [{'name': 'Michael Candelario', 'country': 'Spagna', 'region': 'Canarie', 'subregion': 'La Palma', 'notes': 'Puntagorda, DO La Palma. Quarta generazione, prima annata imbottigliata 2023; circa 2 ha in biologico, vigne a piede franco anche centenarie fino a circa 1.400 m. Vini senza chiarifica né filtrazione.', 'styles': [('Bianco', 'Listán Blanco, Albillo Criollo, Vijariego Blanco', 'Vino Blanco'), ('Rosso', 'Negramoll, Listán Negro, Listán Prieto', 'Vino Tinto')], 'sites': ['Ferdy Wild', 'STELT']}, {'name': 'Zéroine', 'country': 'Francia', 'region': 'Jura', 'subregion': 'Côtes du Jura', 'notes': 'Progetto di Maylis Bernard a Rotalier (Revermont), dal 2018; micro-négoce e vigneto proprio dal 2020. Uve biologiche/biodinamiche da Jura, Alsazia, Savoia e Beaujolais; fermentazioni spontanee, senza solforosa aggiunta, chiarifica o filtrazione.', 'styles': [('Bianco', 'Chardonnay', 'JuCha'), ('Bianco', 'Savagnin', 'JuSa'), ('Bianco', 'Savagnin', 'JuSaOx'), ('Bianco', 'Savagnin', 'MaSa'), ('Bianco', 'Gringet', 'GriGri'), ('Bianco', 'Riesling', 'RieRie'), ('Arancione', 'Gewürztraminer, Riesling', 'MaGewRie'), ('Rosso', 'Gamay', 'Gaga'), ('Rosso', 'Pinot Noir', 'JuPi'), ('Rosso', 'Trousseau, Pinot Noir', 'JuTP'), ('Rosso', 'Pinot Noir, Poulsard, Trousseau', 'JuPPT'), ('Rosato', 'Pinot Noir, Aligoté', 'PiAli')], 'sites': ['Vins e Millesimes', 'Marée Haute', 'Vinalia Monaco', 'La Cantina di Ebe']}]
+    changed = False
+    with db() as c:
+        shop_ids = {}
+        for name, country, url in shops:
+            row = c.execute("SELECT id, country, url FROM shops WHERE name=?", (name,)).fetchone()
+            if row is None:
+                shop_ids[name] = c.execute(
+                    "INSERT INTO shops(name, country, url) VALUES(?,?,?)", (name, country, url)
+                ).lastrowid
+                changed = True
+            else:
+                shop_ids[name] = row[0]
+                if not row[1] or not row[2]:
+                    c.execute(
+                        "UPDATE shops SET country=?, url=? WHERE id=?",
+                        (row[1] or country, row[2] or url, row[0]),
+                    )
+                    changed = True
+        row = c.execute("SELECT id FROM shops WHERE name=?", ("Vins e Millesimes",)).fetchone()
+        if row is not None:
+            shop_ids["Vins e Millesimes"] = row[0]
+        for p in producers:
+            row = c.execute(
+                "SELECT id, country, region, subregion, notes FROM producers WHERE name=?",
+                (p["name"],),
+            ).fetchone()
+            if row is None:
+                pid = c.execute(
+                    "INSERT INTO producers(name, country, region, subregion, notes) VALUES(?,?,?,?,?)",
+                    (p["name"], p["country"], p["region"], p["subregion"], p["notes"]),
+                ).lastrowid
+                changed = True
+            else:
+                pid = row[0]
+                country = row[1] or p["country"]
+                region = row[2] or p["region"]
+                if p["name"] == "Michael Candelario" and row[3] in ("", None, "Tenerife"):
+                    subregion = p["subregion"]
+                else:
+                    subregion = row[3] or p["subregion"]
+                notes = row[4] or p["notes"]
+                if (country, region, subregion, notes) != tuple(row[1:]):
+                    c.execute(
+                        "UPDATE producers SET country=?, region=?, subregion=?, notes=? WHERE id=?",
+                        (country, region, subregion, notes, pid),
+                    )
+                    changed = True
+            for typ, grape, wine in p["styles"]:
+                existing = c.execute(
+                    "SELECT id, type, grape FROM styles WHERE producer_id=? AND wine=?",
+                    (pid, wine),
+                ).fetchone()
+                if existing is None and wine in ("Vino Blanco", "Vino Tinto"):
+                    generic = c.execute(
+                        "SELECT id FROM styles WHERE producer_id=? AND type=? AND grape='Blend' "
+                        "AND (wine='' OR wine IS NULL)",
+                        (pid, typ),
+                    ).fetchone()
+                    if generic is not None:
+                        c.execute(
+                            "UPDATE styles SET grape=?, wine=? WHERE id=?",
+                            (grape, wine, generic[0]),
+                        )
+                        changed = True
+                        continue
+                if existing is None:
+                    c.execute(
+                        "INSERT INTO styles(producer_id, type, grape, wine) VALUES(?,?,?,?)",
+                        (pid, typ, grape, wine),
+                    )
+                    changed = True
+                elif existing[1] != typ or existing[2] != grape:
+                    c.execute(
+                        "UPDATE styles SET type=?, grape=? WHERE id=?",
+                        (typ, grape, existing[0]),
+                    )
+                    changed = True
+            for shop in p["sites"]:
+                if shop in shop_ids:
+                    cur = c.execute(
+                        "INSERT OR IGNORE INTO avail(producer_id, shop_id) VALUES(?,?)",
+                        (pid, shop_ids[shop]),
+                    )
+                    if cur.rowcount:
+                        changed = True
+    return changed
+
 # ───────────────────────── Importazione dal vecchio foglio Excel (non più usata nell'interfaccia) ─────────────────────────
 def _cl(x):
     return "" if x is None or (isinstance(x, float) and pd.isna(x)) else " ".join(str(x).split())
@@ -815,6 +912,8 @@ if DB not in booted():  # una volta per utente: se vuoto, ripristina da GitHub
     booted().add(DB)
     if q("SELECT 1 FROM producers LIMIT 1").empty:
         pull_backup()
+if EMAIL == str(secret("OWNER_EMAIL", "")).lower() and seed_approved_additions():
+    autosave()
 for _k, _v in (("fv", 0), ("tv", 0), ("confirm", None), ("ov", None), ("sug", None), ("ov_owner", None), ("sel", None), ("editing", None),
                ("last_tbl", None), ("last_txt", ""), ("limit", 40), ("confirm_shop", None)):
     st.session_state.setdefault(_k, _v)
