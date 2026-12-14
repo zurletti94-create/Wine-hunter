@@ -1586,6 +1586,66 @@
    "name": "La Cantina di Ebe",
    "country": "Italia",
    "url": "https://lacantinadiebe.it/"
+  },
+  {
+   "id": 21,
+   "name": "Superiore.de",
+   "country": "Germania",
+   "url": "https://www.superiore.de/it/"
+  },
+  {
+   "id": 22,
+   "name": "Les Passionnés du Vin",
+   "country": "Francia",
+   "url": "https://www.lespassionnesduvin.com"
+  },
+  {
+   "id": 23,
+   "name": "Avintures",
+   "country": "Francia",
+   "url": "https://www.avintures.fr"
+  },
+  {
+   "id": 24,
+   "name": "Cave de Chaz",
+   "country": "Francia",
+   "url": "https://cavedechaz.com"
+  },
+  {
+   "id": 25,
+   "name": "Maniola Wines",
+   "country": "Austria",
+   "url": "https://shop.maniola-wines.com"
+  },
+  {
+   "id": 26,
+   "name": "Peak Wines",
+   "country": "Belgio",
+   "url": "https://peak-wines.com"
+  },
+  {
+   "id": 27,
+   "name": "Athenaeum",
+   "country": "Francia",
+   "url": "https://athenaeum.com"
+  },
+  {
+   "id": 28,
+   "name": "Vinatis",
+   "country": "Francia",
+   "url": "https://www.vinatis.it"
+  },
+  {
+   "id": 29,
+   "name": "La Cave des Papilles",
+   "country": "Francia",
+   "url": "https://www.lacavedespapilles.com"
+  },
+  {
+   "id": 30,
+   "name": "Les Grappes",
+   "country": "Francia",
+   "url": "https://www.lesgrappes.com"
   }
  ],
  "avail": [
@@ -2140,6 +2200,202 @@
   {
    "producer_id": 48,
    "shop_id": 20
+  },
+  {
+   "producer_id": 33,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 7,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 22,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 24,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 13,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 11,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 15,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 17,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 42,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 18,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 44,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 10,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 46,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 21,
+   "shop_id": 16
+  },
+  {
+   "producer_id": 40,
+   "shop_id": 17
+  },
+  {
+   "producer_id": 48,
+   "shop_id": 10
+  },
+  {
+   "producer_id": 28,
+   "shop_id": 19
+  },
+  {
+   "producer_id": 38,
+   "shop_id": 19
+  },
+  {
+   "producer_id": 28,
+   "shop_id": 4
+  },
+  {
+   "producer_id": 9,
+   "shop_id": 4
+  },
+  {
+   "producer_id": 4,
+   "shop_id": 4
+  },
+  {
+   "producer_id": 29,
+   "shop_id": 1
+  },
+  {
+   "producer_id": 13,
+   "shop_id": 1
+  },
+  {
+   "producer_id": 21,
+   "shop_id": 20
+  },
+  {
+   "producer_id": 5,
+   "shop_id": 20
+  },
+  {
+   "producer_id": 25,
+   "shop_id": 21
+  },
+  {
+   "producer_id": 26,
+   "shop_id": 21
+  },
+  {
+   "producer_id": 1,
+   "shop_id": 22
+  },
+  {
+   "producer_id": 8,
+   "shop_id": 22
+  },
+  {
+   "producer_id": 28,
+   "shop_id": 22
+  },
+  {
+   "producer_id": 38,
+   "shop_id": 22
+  },
+  {
+   "producer_id": 41,
+   "shop_id": 22
+  },
+  {
+   "producer_id": 30,
+   "shop_id": 22
+  },
+  {
+   "producer_id": 5,
+   "shop_id": 22
+  },
+  {
+   "producer_id": 6,
+   "shop_id": 23
+  },
+  {
+   "producer_id": 36,
+   "shop_id": 23
+  },
+  {
+   "producer_id": 2,
+   "shop_id": 23
+  },
+  {
+   "producer_id": 35,
+   "shop_id": 23
+  },
+  {
+   "producer_id": 18,
+   "shop_id": 23
+  },
+  {
+   "producer_id": 22,
+   "shop_id": 24
+  },
+  {
+   "producer_id": 27,
+   "shop_id": 24
+  },
+  {
+   "producer_id": 12,
+   "shop_id": 25
+  },
+  {
+   "producer_id": 34,
+   "shop_id": 26
+  },
+  {
+   "producer_id": 32,
+   "shop_id": 26
+  },
+  {
+   "producer_id": 7,
+   "shop_id": 27
+  },
+  {
+   "producer_id": 20,
+   "shop_id": 27
+  },
+  {
+   "producer_id": 7,
+   "shop_id": 28
+  },
+  {
+   "producer_id": 18,
+   "shop_id": 29
+  },
+  {
+   "producer_id": 46,
+   "shop_id": 30
   }
  ]
 }
