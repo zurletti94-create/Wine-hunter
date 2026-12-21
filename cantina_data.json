@@ -383,6 +383,14 @@
    "region": "Jura",
    "subregion": "Côtes du Jura",
    "notes": "Progetto di Maylis Bernard a Rotalier (Revermont), dal 2018; micro-négoce e vigneto proprio dal 2020. Uve biologiche/biodinamiche da Jura, Alsazia, Savoia e Beaujolais; fermentazioni spontanee, senza solforosa aggiunta, chiarifica o filtrazione."
+  },
+  {
+   "id": 49,
+   "name": "Aurore Casanova",
+   "country": "Francia",
+   "region": "Champagne",
+   "subregion": "Vallée de la Marne",
+   "notes": "Domaine a Mardeuil, circa 3,5 ha: Puisieulx Grand Cru (Montagne de Reims), Le Mesnil-sur-Oger e Oger Grand Cru (Côte des Blancs), Champvoisy (Vallée de la Marne). Biologico certificato dal 2023, principi biodinamici."
   }
  ],
  "styles": [
@@ -1470,6 +1478,76 @@
    "type": "Rosato",
    "grape": "Pinot Noir, Aligoté",
    "wine": "PiAli"
+  },
+  {
+   "id": 293,
+   "producer_id": 49,
+   "type": "Bolla",
+   "grape": "Chardonnay, Pinot Nero, Pinot Meunier",
+   "wine": "Aure"
+  },
+  {
+   "id": 294,
+   "producer_id": 49,
+   "type": "Bolla",
+   "grape": "Chardonnay",
+   "wine": "Chardonnay Grand Cru"
+  },
+  {
+   "id": 295,
+   "producer_id": 49,
+   "type": "Bolla",
+   "grape": "Chardonnay",
+   "wine": "Puisieulx Les Petites Vignes Chardonnay"
+  },
+  {
+   "id": 296,
+   "producer_id": 49,
+   "type": "Bolla",
+   "grape": "Pinot Nero",
+   "wine": "Puisieulx Les Petites Vignes Pinot Noir"
+  },
+  {
+   "id": 297,
+   "producer_id": 49,
+   "type": "Bolla",
+   "grape": "Chardonnay, Pinot Nero, Pinot Meunier",
+   "wine": "Rosé La Vigne de Champvoisy"
+  },
+  {
+   "id": 298,
+   "producer_id": 49,
+   "type": "Bolla",
+   "grape": "Chardonnay",
+   "wine": "Le Mesnil-sur-Oger Malo"
+  },
+  {
+   "id": 299,
+   "producer_id": 49,
+   "type": "Bolla",
+   "grape": "Chardonnay",
+   "wine": "Oger Grand Cru"
+  },
+  {
+   "id": 300,
+   "producer_id": 49,
+   "type": "Bolla",
+   "grape": "Chardonnay, Pinot Nero",
+   "wine": "Union Grand Cru"
+  },
+  {
+   "id": 301,
+   "producer_id": 49,
+   "type": "Bolla",
+   "grape": "Pinot Nero",
+   "wine": "Blanc de Noirs Puisieulx"
+  },
+  {
+   "id": 302,
+   "producer_id": 49,
+   "type": "Rosso",
+   "grape": "Pinot Meunier",
+   "wine": "Champvoisy Coteaux Champenois"
   }
  ],
  "shops": [
@@ -2396,6 +2474,30 @@
   {
    "producer_id": 46,
    "shop_id": 30
+  },
+  {
+   "producer_id": 49,
+   "shop_id": 14
+  },
+  {
+   "producer_id": 49,
+   "shop_id": 16
+  },
+  {
+   "producer_id": 49,
+   "shop_id": 17
+  },
+  {
+   "producer_id": 49,
+   "shop_id": 18
+  },
+  {
+   "producer_id": 49,
+   "shop_id": 24
+  },
+  {
+   "producer_id": 49,
+   "shop_id": 26
   }
  ]
 }
