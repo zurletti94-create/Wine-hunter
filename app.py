@@ -482,6 +482,80 @@ def seed_approved_additions():
     return changed
 
 
+def seed_aurore_casanova():
+    """Allinea in modo idempotente Aurore Casanova approvata da Marco
+    il 21 dicembre 2026 (proposta allineamento app).
+
+    Riusa la scheda produttore già presente, completando solo i campi
+    vuoti; inserisce le cuvée e i collegamenti mancanti. Non cancella e
+    non sovrascrive dati esistenti.
+    """
+    producer = {
+        "name": "Aurore Casanova",
+        "country": "Francia",
+        "region": "Champagne",
+        "subregion": "Vallée de la Marne",
+        "notes": "Domaine a Mardeuil, circa 3,5 ha: Puisieulx Grand Cru (Montagne de Reims), Le Mesnil-sur-Oger e Oger Grand Cru (Côte des Blancs), Champvoisy (Vallée de la Marne). Biologico certificato dal 2023, principi biodinamici.",
+        "styles": [
+            ("Bolla", "Chardonnay, Pinot Nero, Pinot Meunier", "Aure"),
+            ("Bolla", "Chardonnay", "Chardonnay Grand Cru"),
+            ("Bolla", "Chardonnay", "Puisieulx Les Petites Vignes Chardonnay"),
+            ("Bolla", "Pinot Nero", "Puisieulx Les Petites Vignes Pinot Noir"),
+            ("Bolla", "Chardonnay, Pinot Nero, Pinot Meunier", "Rosé La Vigne de Champvoisy"),
+            ("Bolla", "Chardonnay", "Le Mesnil-sur-Oger Malo"),
+            ("Bolla", "Chardonnay", "Oger Grand Cru"),
+            ("Bolla", "Chardonnay, Pinot Nero", "Union Grand Cru"),
+            ("Bolla", "Pinot Nero", "Blanc de Noirs Puisieulx"),
+            ("Rosso", "Pinot Meunier", "Champvoisy Coteaux Champenois"),
+        ],
+        "sites": ["Gino Frutta & Bistrot", "Ferdy Wild", "STELT", "Marée Haute", "Cave de Chaz", "Peak Wines"],
+    }
+    changed = False
+    with db() as c:
+        row = c.execute(
+            "SELECT id, country, region, subregion, notes FROM producers WHERE name=?",
+            (producer["name"],),
+        ).fetchone()
+        if row is None:
+            pid = c.execute(
+                "INSERT INTO producers(name, country, region, subregion, notes) VALUES(?,?,?,?,?)",
+                (producer["name"], producer["country"], producer["region"],
+                 producer["subregion"], producer["notes"]),
+            ).lastrowid
+            changed = True
+        else:
+            pid = row[0]
+            fields = tuple(row[i] or producer[k] for i, k in
+                           enumerate(("country", "region", "subregion", "notes"), start=1))
+            if fields != tuple(row[1:]):
+                c.execute(
+                    "UPDATE producers SET country=?, region=?, subregion=?, notes=? WHERE id=?",
+                    (*fields, pid),
+                )
+                changed = True
+        for typ, grape, wine in producer["styles"]:
+            existing = c.execute(
+                "SELECT id FROM styles WHERE producer_id=? AND wine=?",
+                (pid, wine),
+            ).fetchone()
+            if existing is None:
+                c.execute(
+                    "INSERT INTO styles(producer_id, type, grape, wine) VALUES(?,?,?,?)",
+                    (pid, typ, grape, wine),
+                )
+                changed = True
+        for shop in producer["sites"]:
+            row = c.execute("SELECT id FROM shops WHERE name=?", (shop,)).fetchone()
+            if row is not None:
+                cur = c.execute(
+                    "INSERT OR IGNORE INTO avail(producer_id, shop_id) VALUES(?,?)",
+                    (pid, row[0]),
+                )
+                if cur.rowcount:
+                    changed = True
+    return changed
+
+
 def seed_wine_hunter_links():
     """Aggiunge in modo idempotente negozi e collegamenti approvati da Marco
     il 14 dicembre 2026 (proposta Wine Hunter collegamenti+negozi).
@@ -962,6 +1036,8 @@ if DB not in booted():  # una volta per utente: se vuoto, ripristina da GitHub
 if EMAIL == str(secret("OWNER_EMAIL", "")).lower() and seed_approved_additions():
     autosave()
 if EMAIL == str(secret("OWNER_EMAIL", "")).lower() and seed_wine_hunter_links():
+    autosave()
+if EMAIL == str(secret("OWNER_EMAIL", "")).lower() and seed_aurore_casanova():
     autosave()
 for _k, _v in (("fv", 0), ("tv", 0), ("confirm", None), ("ov", None), ("sug", None), ("ov_owner", None), ("sel", None), ("editing", None),
                ("last_tbl", None), ("last_txt", ""), ("limit", 40), ("confirm_shop", None)):
